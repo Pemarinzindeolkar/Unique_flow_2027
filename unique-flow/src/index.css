@@ -1,19 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-flow-yellow: #F5C400;
-  --color-flow-black: #0C0B09;
-  --color-flow-gray: #191713;
-  --color-flow-muted: #B8B2A4;
-  --color-flow-paper: #FBF7EA;
-  --font-display: 'Big Shoulders Display', Impact, sans-serif;
-  --font-sans: 'Manrope', system-ui, sans-serif;
+  --color-ink: #100E0B;
+  --color-ink-soft: #1A1713;
+  --color-line: #2E2920;
+  --color-cream: #F3EBDA;
+  --color-sand: #B9AD95;
+  --color-clay: #8A7A5E;
+  --color-gold: #C8A24A;
+  --color-butter: #EBD98D;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
-  body { background: var(--color-flow-black); color: var(--color-flow-paper); font-family: var(--font-sans); line-height: 1.6; }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 0.95; }
-  h2 { font-size: 2.5rem; }
-  :focus-visible { outline: 3px solid var(--color-flow-yellow); outline-offset: 3px; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-ink); color: var(--color-cream); font-family: var(--font-sans); line-height: 1.7; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; }
+  :focus-visible { outline: 2px solid var(--color-butter); outline-offset: 3px; }
+}
+
+.type-caret::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 6px;
+  background: var(--color-butter);
+  vertical-align: -0.05em;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-in { animation: rise 0.7s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in { animation: none; }
+  .type-caret::after { animation: none; }
+  html { scroll-behavior: auto; }
 }
