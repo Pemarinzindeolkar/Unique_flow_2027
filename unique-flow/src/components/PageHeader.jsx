@@ -1,8 +1,8 @@
 export default function PageHeader({ title, subtitle }) {
-    return (
-      <div className="bg-flow-gray border-b-4 border-flow-yellow py-12 px-4 text-center">
-        <h1 className="text-4xl md:text-5xl font-black text-flow-yellow uppercase">{title}</h1>
-        {subtitle && <p className="text-flow-muted mt-2">{subtitle}</p>}
-      </div>
-    )
-  }
+  return (
+    <header className="max-w-6xl mx-auto px-4 pt-16 pb-6 border-b-8 border-flow-yellow">
+      <h1 className="text-6xl md:text-8xl">{title}</h1>
+      {subtitle && <p className="text-flow-muted text-lg mt-3">{subtitle}</p>}
+    </header>
+  )
+}

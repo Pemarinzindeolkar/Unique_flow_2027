@@ -5,45 +5,34 @@ import { announcements, liveSessions } from '../data/sampleData'
 export default function Home() {
   return (
     <div>
-      <section className="py-24 px-4 text-center bg-linear-to-b from-flow-gray to-flow-black">
-        <p className="text-flow-yellow tracking-[0.4em] text-sm">ONLINE RAP COMPETITION</p>
-        <h1 className="text-5xl md:text-7xl font-black mt-4">
-          UNIQUE <span className="text-flow-yellow">FLOW</span>
-        </h1>
-        <p className="text-flow-muted max-w-xl mx-auto mt-6">
-        YOUR VOICE. YOUR RHYTHM. YOUR LEGACY.</p>
-        <p>Every dream deserves a stage. Every talent deserves a chance. Step up, own your moment, and let the world remember your flow.
-        </p>
-        <div className="mt-8 flex gap-4 justify-center">
-          <Link to="/live" className="bg-flow-yellow text-flow-black font-bold px-6 py-3 rounded-lg hover:opacity-90">
-            Live schedule
-          </Link>
-          <Link to="/about" className="border border-flow-yellow text-flow-yellow font-bold px-6 py-3 rounded-lg hover:bg-flow-yellow hover:text-flow-black">
-            About us
-          </Link>
+      <section className="bg-flow-yellow text-flow-black">
+        <div className="max-w-6xl mx-auto px-4 pt-12 pb-10">
+          <h1 className="uppercase text-[clamp(5rem,21vw,17rem)] leading-[0.82]">
+            <span className="block">Unique</span>
+            <span className="block text-right">Flow</span>
+          </h1>
+          <div className="mt-8 pt-6 border-t-4 border-flow-black flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p className="text-xl font-semibold max-w-md">Kids and adults, one mic. Bring your bars and battle your way to the final round.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/live" className="bg-flow-black text-flow-yellow font-extrabold px-6 py-3 hover:bg-flow-gray">See live sessions</Link>
+              <Link to="/rappers" className="border-2 border-flow-black font-extrabold px-6 py-3 hover:bg-flow-black hover:text-flow-yellow">Meet the rappers</Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8">
-        <div>
-          <h2 className="text-2xl font-bold text-flow-yellow mb-4">Upcoming live sessions</h2>
-          <div className="space-y-4">
-            {liveSessions.map((s) => (
-              <Card key={s.id} title={s.title} subtitle={`${s.date} at ${s.time}`}>
-                Hosted by {s.host}
-              </Card>
-            ))}
-          </div>
+      <section className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-5 gap-12">
+        <div className="md:col-span-3">
+          <h2 className="mb-6">Next on TikTok Live</h2>
+          {liveSessions.map((s) => (
+            <Card key={s.id} title={s.title} subtitle={`${s.date} at ${s.time}`}>Hosted by {s.host}</Card>
+          ))}
         </div>
-        <div>
-          <h2 className="text-2xl font-bold text-flow-yellow mb-4">Latest news</h2>
-          <div className="space-y-4">
-            {announcements.map((a) => (
-              <Card key={a.id} title={a.title} subtitle={a.date}>
-                {a.body}
-              </Card>
-            ))}
-          </div>
+        <div className="md:col-span-2">
+          <h2 className="mb-6">News</h2>
+          {announcements.map((a) => (
+            <Card key={a.id} title={a.title} subtitle={a.date}>{a.body}</Card>
+          ))}
         </div>
       </section>
     </div>

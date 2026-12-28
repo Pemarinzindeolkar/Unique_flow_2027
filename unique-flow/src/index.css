@@ -1,14 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-flow-yellow: #FFD60A;
-  --color-flow-black: #0A0A0A;
-  --color-flow-gray: #1A1A1A;
-  --color-flow-muted: #A3A3A3;
+  --color-flow-yellow: #F5C400;
+  --color-flow-black: #0C0B09;
+  --color-flow-gray: #191713;
+  --color-flow-muted: #B8B2A4;
+  --color-flow-paper: #FBF7EA;
+  --font-display: 'Big Shoulders Display', Impact, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
 }
 
-body {
-  background-color: var(--color-flow-black);
-  color: white;
-  font-family: system-ui, sans-serif;
+@layer base {
+  body { background: var(--color-flow-black); color: var(--color-flow-paper); font-family: var(--font-sans); line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 0.95; }
+  h2 { font-size: 2.5rem; }
+  :focus-visible { outline: 3px solid var(--color-flow-yellow); outline-offset: 3px; }
 }
